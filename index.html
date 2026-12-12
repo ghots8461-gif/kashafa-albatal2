@@ -269,7 +269,7 @@
                 <p>كل صورة بتحكي حكاية من حكايات فريقنا.</p>
             </div>
 
-            <div class="gallery-grid">
+            <div class="gallery-grid" id="mainGalleryGrid">
                 <button class="gallery-item gallery-large reveal" type="button" data-image="background.jpg"
                     aria-label="تكبير صورة نشاط كشفي">
                     <img src="background.jpg" alt="نشاط كشفي" loading="lazy">
@@ -448,6 +448,55 @@
 
     <button class="back-to-top" id="backToTop" type="button" aria-label="العودة لأعلى الصفحة">↑</button>
 
+    <!-- جلب الصور من Firebase Firestore -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC_Ddv9VnsS_dSjaNQB49pabrJiCi3JTdI",
+            authDomain: "kashfa-albatal.firebaseapp.com",
+            projectId: "kashfa-albatal",
+            storageBucket: "kashfa-albatal.firebasestorage.app",
+            messagingSenderId: "99518755124",
+            appId: "1:99518755124:web:4f622095052f5c767bf561",
+            measurementId: "G-06R1YN3FWE"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        async function fetchGallery() {
+            const grid = document.getElementById('mainGalleryGrid');
+            if (!grid) return;
+
+            try {
+                const q = query(collection(db, "gallery"), orderBy("createdAt", "desc"));
+                const snapshot = await getDocs(q);
+
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const btn = document.createElement('button');
+                    btn.className = 'gallery-item reveal visible';
+                    btn.type = 'button';
+                    btn.setAttribute('data-image', data.imageUrl);
+                    btn.innerHTML = `
+                        <img src="${data.imageUrl}" alt="${data.title}" loading="lazy">
+                        <span class="gallery-caption">
+                            <span><strong>${data.title}</strong><small>${data.subtitle || ''}</small></span>
+                            <span class="gallery-zoom">＋</span>
+                        </span>
+                    `;
+                    grid.appendChild(btn);
+                });
+            } catch (e) {
+                console.error("خطأ في جلب الصور:", e);
+            }
+        }
+
+        fetchGallery();
+    </script>
+
     <!-- أكواد JavaScript للكويز ونموذج التواصل ولوحة القادة -->
     <script>
         // دالة فتح نافذة دخول القادة
@@ -605,7 +654,7 @@
                     const response = await fetch(event.target.action, {
                         method: contactForm.method,
                         body: data,
-                        headers: {'Accept': 'application/json'}
+                        headers: { 'Accept': 'application/json' }
                     });
 
                     if (response.ok) {
