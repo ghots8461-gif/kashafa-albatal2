@@ -1,680 +1,195 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#20113f">
-    <meta name="description" content="الموقع الرسمي لكشافة البطل بكنيسة الشهيد العظيم مارجرجس بقنا">
-    <title>كشافة البطل | كنيسة مارجرجس - قنا</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>إدارة معرض الصور - كشافة البطل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background: #14092a; color: #fff; padding: 20px; text-align: center; }
+        .container { max-width: 850px; margin: auto; background: #190c33; padding: 25px; border-radius: 16px; border: 1px solid #d4af37; }
+        input { padding: 10px; margin: 5px; border-radius: 8px; border: 1px solid #3d2375; background: #14092a; color: #fff; width: 42%; font-family: 'Cairo', sans-serif; }
+        button { padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: bold; }
+        .btn-add { background: #d4af37; color: #14092a; }
+        .btn-edit { background: #007bff; color: #fff; }
+        .btn-del { background: #dc3545; color: #fff; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; margin-top: 25px; }
+        .card { background: #20113f; padding: 12px; border-radius: 12px; border: 1px solid #3d2375; }
+        .card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+        #statusMsg { color: #d4af37; font-weight: bold; margin-top: 10px; }
+        .back-link { display: inline-block; margin-bottom: 15px; color: #d4af37; text-decoration: none; font-weight: bold; }
+    </style>
 </head>
-
 <body>
 
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <header class="header" id="top">
-        <a class="brand" href="#home" aria-label="كشافة البطل - الرئيسية">
-            <span class="brand-logo">
-                <img src="logo.jpg" alt="شعار كشافة البطل">
-            </span>
-            <span class="brand-text">
-                <strong>كشافة البطل</strong>
-                <small>كنيسة مارجرجس — قنا</small>
-            </span>
-        </a>
-
-        <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav"
-            type="button">
-            <span></span><span></span><span></span>
-        </button>
-
-        <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
-            <a href="#home" class="nav-link active">الرئيسية</a>
-            <a href="#about" class="nav-link">من نحن</a>
-            <a href="#history" class="nav-link">تاريخنا</a>
-            <a href="#activities" class="nav-link">أنشطتنا</a>
-            <a href="#learning" class="nav-link">تعليم الكشافة</a>
-            <a href="#gallery" class="nav-link">معرض الصور</a>
-            <a href="#leaders" class="nav-link">فريقنا</a>
-            <a href="#contact" class="nav-link">انضم إلينا</a>
-            <a href="#quiz" class="nav-link">الاختبار</a>
-            <button onclick="openAdminModal()" class="nav-link" style="background:none; border:none; color:inherit; cursor:pointer; font-family:inherit; font-size:inherit;">
-                <i class="fa-solid fa-user-shield"></i> لوحة القادة
-            </button>
-        </nav>
-    </header>
-
-    <main>
-        <!-- الواجهة الرئيسية -->
-        <section class="hero" id="home">
-            <div class="hero-overlay"></div>
-            <div class="hero-decoration decoration-one"></div>
-            <div class="hero-decoration decoration-two"></div>
-
-            <div class="hero-content reveal">
-                <div class="hero-emblem">
-                    <img src="logo.jpg" alt="شعار كشافة البطل">
-                </div>
-
-                <p class="hero-tag">
-                    <span class="gold-line"></span>
-                    كنيسة الشهيد العظيم مارجرجس — قنا
-                    <span class="gold-line"></span>
-                </p>
-
-                <h1>أهلًا بيك في<br><span>كشافة البطل</span></h1>
-
-                <p class="hero-description">
-                    نتعلم، نتعاون، نخدم، ونصنع ذكريات تفضل معانا طول العمر.
-                </p>
-
-                <div class="hero-buttons">
-                    <a class="btn btn-gold" href="#about">
-                        اكتشف فرقتنا <span>←</span>
-                    </a>
-                    <a class="btn btn-outline" href="#activities">
-                        شوف أنشطتنا
-                    </a>
-                </div>
-
-                <div class="hero-motto">
-                    <span>⚜</span>
-                    <span>دايمًا مستعدين</span>
-                    <span>⚜</span>
-                </div>
-            </div>
-
-            <a href="#about" class="scroll-cue" aria-label="انزل إلى القسم التالي">
-                <span></span>
-            </a>
-        </section>
-
-        <!-- من نحن -->
-        <section class="section about" id="about">
-            <div class="section-title reveal">
-                <p class="eyebrow">حكايتنا</p>
-                <h2>من نحن؟</h2>
-                <span class="title-line"></span>
-                <p>أسرة واحدة، هدف واحد، وروح كشفية تجمعنا.</p>
-            </div>
-
-            <div class="about-content reveal">
-                <div class="about-visual">
-                    <div class="about-logo-frame">
-                        <img src="logo.jpg" alt="شعار فرقة كشافة البطل" class="about-logo">
-                    </div>
-                    <span class="about-stamp">⚜</span>
-                </div>
-
-                <div class="about-text">
-                    <span class="mini-label">أهلًا بيك وسط عيلتك</span>
-                    <h3>إحنا <span>كشافة البطل</span> ⚜</h3>
-                    <p>
-                        فرقة كشافة البطل التابعة لكنيسة الشهيد العظيم مارجرجس بقنا،
-                        تأسست عام 2025.
-                    </p>
-                    <p>
-                        هدفنا نتعلم المهارات الكشفية، ونقوي روح التعاون والمسؤولية،
-                        ونشارك في الأنشطة والخدمة المجتمعية.
-                    </p>
-
-                    <div class="values-list">
-                        <div class="value-item">
-                            <span class="value-icon">✦</span>
-                            <span>التعاون</span>
-                        </div>
-                        <div class="value-item">
-                            <span class="value-icon">✦</span>
-                            <span>المسؤولية</span>
-                        </div>
-                        <div class="value-item">
-                            <span class="value-icon">✦</span>
-                            <span>الخدمة</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- تاريخ الفرقة -->
-        <section class="section history" id="history">
-            <div class="section-title reveal">
-                <p class="eyebrow">من البداية</p>
-                <h2>تاريخنا</h2>
-                <span class="title-line"></span>
-                <p>كل فرقة ليها حكاية، ودي بداية حكايتنا.</p>
-            </div>
-
-            <div class="timeline reveal">
-                <div class="timeline-line"></div>
-                <article class="timeline-card">
-                    <div class="timeline-marker">⚜</div>
-                    <span class="year-badge">2025</span>
-                    <h3>بداية رحلة كشافة البطل</h3>
-                    <p>تأسست الفرقة يوم 6 / 7 / 2025.</p>
-                    <span class="timeline-date">6 يوليو 2025</span>
-                </article>
-            </div>
-        </section>
-
-        <!-- الأنشطة -->
-        <section class="section activities" id="activities">
-            <div class="section-title reveal">
-                <p class="eyebrow">نتعلم بالممارسة</p>
-                <h2>أنشطتنا</h2>
-                <span class="title-line"></span>
-                <p>كل نشاط فرصة نتعلم فيها حاجة جديدة.</p>
-            </div>
-
-            <div class="cards">
-                <article class="card activity-card reveal">
-                    <div class="card-icon">⛺</div>
-                    <span class="card-number">01</span>
-                    <h3>المعسكرات</h3>
-                    <p>التعاون والاعتماد على النفس وتنظيم الحياة في المعسكر.</p>
-                    <span class="card-bottom">روح المغامرة <span>↗</span></span>
-                </article>
-
-                <article class="card activity-card reveal">
-                    <div class="card-icon">🌿</div>
-                    <span class="card-number">02</span>
-                    <h3>الخدمة العامة</h3>
-                    <p>المشاركة في الأعمال التطوعية وخدمة المجتمع.</p>
-                    <span class="card-bottom">خدمة بمحبة <span>↗</span></span>
-                </article>
-
-                <article class="card activity-card reveal">
-                    <div class="card-icon">🧭</div>
-                    <span class="card-number">03</span>
-                    <h3>الرحلات</h3>
-                    <p>استكشاف أماكن جديدة وصناعة ذكريات مع الفريق.</p>
-                    <span class="card-bottom">اكتشف الجديد <span>↗</span></span>
-                </article>
-
-                <article class="card activity-card reveal">
-                    <div class="card-icon">🤝</div>
-                    <span class="card-number">04</span>
-                    <h3>التدريبات</h3>
-                    <p>تعلم المهارات والعمل بروح الفريق.</p>
-                    <span class="card-bottom">نتعلم سوا <span>↗</span></span>
-                </article>
-            </div>
-        </section>
-
-        <!-- تعليم الكشافة -->
-        <section class="section learning" id="learning">
-            <div class="section-title reveal">
-                <p class="eyebrow">اتعلم مهارة جديدة</p>
-                <h2>تعليم الكشافة</h2>
-                <span class="title-line"></span>
-                <p>خطوات صغيرة ومهارات تفضل معاك طول العمر.</p>
-            </div>
-
-            <div class="lesson-list">
-                <article class="lesson reveal">
-                    <span class="lesson-number">01</span>
-                    <div>
-                        <h3>العقد والربطات</h3>
-                        <p>تعرف على أنواع العقد واستخداماتها الصحيحة.</p>
-                    </div>
-                    <span class="lesson-arrow">↙</span>
-                </article>
-
-                <article class="lesson reveal">
-                    <span class="lesson-number">02</span>
-                    <div>
-                        <h3>الاتجاهات والخرائط</h3>
-                        <p>مبادئ قراءة الخرائط وتحديد الاتجاهات بأمان.</p>
-                    </div>
-                    <span class="lesson-arrow">↙</span>
-                </article>
-
-                <article class="lesson reveal">
-                    <span class="lesson-number">03</span>
-                    <div>
-                        <h3>أساسيات التخييم</h3>
-                        <p>التجهيز للمعسكر وتنظيم الأدوات والمحافظة على البيئة.</p>
-                    </div>
-                    <span class="lesson-arrow">↙</span>
-                </article>
-
-                <article class="lesson reveal">
-                    <span class="lesson-number">04</span>
-                    <div>
-                        <h3>الإسعافات الأولية</h3>
-                        <p>مبادئ توعوية والتدريب تحت إشراف مختصين.</p>
-                    </div>
-                    <span class="lesson-arrow">↙</span>
-                </article>
-            </div>
-        </section>
-
-        <!-- معرض الصور -->
-        <section class="section gallery" id="gallery">
-            <div class="section-title reveal">
-                <p class="eyebrow">ذكرياتنا</p>
-                <h2>معرض الصور</h2>
-                <span class="title-line"></span>
-                <p>كل صورة بتحكي حكاية من حكايات فريقنا.</p>
-            </div>
-
-            <div class="gallery-grid" id="mainGalleryGrid">
-                <button class="gallery-item gallery-large reveal" type="button" data-image="background.jpg"
-                    aria-label="تكبير صورة نشاط كشفي">
-                    <img src="background.jpg" alt="نشاط كشفي" loading="lazy">
-                    <span class="gallery-caption">
-                        <span><strong>نشاط كشفي</strong><small>نتعلم ونكتشف</small></span>
-                        <span class="gallery-zoom">＋</span>
-                    </span>
-                </button>
-
-                <button class="gallery-item reveal" type="button" data-image="logo.jpg"
-                    aria-label="تكبير صورة اجتماع الفرقة">
-                    <img src="logo.jpg" alt="اجتماع الفرقة" loading="lazy">
-                    <span class="gallery-caption">
-                        <span><strong>شعار الفرقة</strong><small>إيد واحدة</small></span>
-                        <span class="gallery-zoom">＋</span>
-                    </span>
-                </button>
-            </div>
-        </section>
-
-        <!-- القادة والأفراد -->
-        <section class="section leaders" id="leaders">
-            <div class="section-title reveal">
-                <p class="eyebrow">روح الفريق</p>
-                <h2>القادة والأفراد</h2>
-                <span class="title-line"></span>
-                <p>كل فرد في الفريق ليه دور، وبنجاحنا بننجح سوا.</p>
-            </div>
-
-            <div class="cards team-cards">
-                <article class="card team-card reveal">
-                    <div class="person-icon">⚜</div>
-                    <span class="team-role">قيادة</span>
-                    <h3>ا/روفائيل</h3>
-                    <p>قائد الفرقة</p>
-                </article>
-
-                <article class="card team-card reveal">
-                    <div class="person-icon">✦</div>
-                    <span class="team-role">تنظيم</span>
-                    <h3>اسم المسؤول</h3>
-                    <p>مسؤول الأنشطة</p>
-                </article>
-
-                <article class="card team-card reveal">
-                    <div class="person-icon">♙</div>
-                    <span class="team-role">فريق واحد</span>
-                    <h3>أفراد الفرقة</h3>
-                    <p>أسرة كشافة البطل</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- قسم التواصل والانضمام -->
-        <section class="section contact-section" id="contact" style="padding: 60px 20px; text-align: center;">
-            <div class="section-title reveal">
-                <p class="eyebrow">انضم إلينا</p>
-                <h2>تواصل معنا</h2>
-                <span class="title-line"></span>
-                <p>املأ البيانات وسنتواصل معك فوراً</p>
-            </div>
-
-            <div class="reveal"
-                style="max-width: 600px; margin: 0 auto; background: var(--card-bg, #190c33); padding: 30px; border-radius: 16px; border: 1px solid var(--gold-color, #d4af37);">
-                <form id="contactForm" action="https://formspree.io/f/mdeegvpj" method="POST"
-                    style="display: flex; flex-direction: column; gap: 15px; text-align: right;">
-                    <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <label for="name" style="color: #fff; font-weight: bold;">الاسم بالكامل:</label>
-                        <input type="text" id="name" name="الاسم" required placeholder="اكتب اسمك هنا"
-                            style="padding: 12px; border-radius: 8px; border: 1px solid #3d2375; background: #14092a; color: #fff; font-family: 'Cairo', sans-serif;">
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <label for="phone" style="color: #fff; font-weight: bold;">رقم الهاتف / الواتساب:</label>
-                        <input type="tel" id="phone" name="رقم الهاتف" required placeholder="01xxxxxxxxx"
-                            style="padding: 12px; border-radius: 8px; border: 1px solid #3d2375; background: #14092a; color: #fff; font-family: 'Cairo', sans-serif;">
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <label for="message" style="color: #fff; font-weight: bold;">رسالتك أو طلب الانضمام:</label>
-                        <textarea id="message" name="الرسالة" rows="4" required
-                            placeholder="اكتب رسالتك أو مرحلتك العمرية..."
-                            style="padding: 12px; border-radius: 8px; border: 1px solid #3d2375; background: #14092a; color: #fff; font-family: 'Cairo', sans-serif;"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-gold" style="margin-top: 10px; cursor: pointer;">إرسال البيانات
-                        ✉️</button>
-                    <p id="formStatus"
-                        style="margin-top: 10px; font-weight: bold; text-align: center; color: var(--gold-color, #d4af37);">
-                    </p>
-                </form>
-            </div>
-        </section>
-
-        <!-- قسم الاختبار الكشفي التفاعلي -->
-        <section class="section quiz-section" id="quiz" style="padding: 60px 20px; text-align: center;">
-            <div class="section-title reveal">
-                <p class="eyebrow">اختبر معلوماتك</p>
-                <h2>الاختبار الكشفي التفاعلي ⚜️</h2>
-                <span class="title-line"></span>
-                <p>جاوب الأسئلة واكتشف مستواك الكشفي!</p>
-            </div>
-
-            <div class="reveal"
-                style="max-width: 600px; margin: 0 auto; background: var(--card-bg, #190c33); padding: 30px; border-radius: 16px; border: 1px solid var(--gold-color, #d4af37); text-align: right;">
-                <div id="quizBox">
-                    <h3 id="questionText" style="color: var(--gold-color, #d4af37); margin-top: 0; text-align: center;">
-                        جاري تحميل السؤال...</h3>
-                    <div id="optionsContainer"
-                        style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;"></div>
-                    <button id="nextBtn" class="btn btn-gold"
-                        style="margin-top: 20px; display: none; width: 100%;">السؤال التالي ➔</button>
-                </div>
-                <div id="resultBox" style="display: none; text-align: center;">
-                    <h3 id="scoreText" style="color: var(--gold-color, #d4af37); font-size: 1.8rem;"></h3>
-                    <p id="feedbackText" style="font-size: 1.2rem; margin: 15px 0; color: #fff;"></p>
-                    <button onclick="restartQuiz()" class="btn btn-gold">إعادة الاختبار 🔄</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- الختام -->
-        <section class="join reveal">
-            <div class="join-decoration">⚜</div>
-            <p class="eyebrow">رحلتنا مستمرة</p>
-            <h2>كشافة البطل.. دايمًا مستعدين!</h2>
-            <p>نتعلم مع بعض، ونخدم بمحبة، ونكبر بروح الفريق.</p>
-            <a class="btn btn-gold" href="#home">العودة للرئيسية ↑</a>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <a href="#home" class="footer-brand">
-            <img src="logo.jpg" alt="شعار كشافة البطل" loading="lazy">
-            <strong>كشافة البطل</strong>
-        </a>
-        <p>كنيسة الشهيد العظيم مارجرجس — قنا</p>
-        <p>تأسست عام 2025</p>
-        <div style="margin-top: 15px;">
-            <button onclick="openAdminModal()" style="background: none; border: 1px solid var(--gold-color, #d4af37); color: var(--gold-color, #d4af37); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-family: inherit;">
-                <i class="fa-solid fa-lock"></i> لوحة تحكم القادة
-            </button>
-        </div>
-        <div class="footer-divider"></div>
-        <p class="copyright">© <span id="year"></span> كشافة البطل — جميع الحقوق محفوظة</p>
-    </footer>
-
-    <!-- نافذة دخول لوحة التحكم بكلمة سر -->
-    <div id="adminModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
-        <div style="background: #190c33; border: 1px solid #d4af37; padding: 30px; border-radius: 16px; width: 90%; max-width: 360px; text-align: center; color: #fff;">
-            <h3 style="color: #d4af37; margin-top: 0;">دخول القادة 🔑</h3>
-            <p style="font-size: 0.9rem;">أدخل كلمة السر للانتقال للوحة الإدارة:</p>
-            <input type="password" id="adminPassInput" placeholder="كلمة السر" style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #3d2375; background: #14092a; color: #fff; margin-bottom: 10px; text-align: center;">
-            <p id="adminPassError" style="color: #dc3545; display: none; font-size: 0.85rem;">كلمة السر خاطئة!</p>
-            <div style="display: flex; gap: 10px; justify-content: center;">
-                <button onclick="verifyAdminPass()" class="btn btn-gold" style="padding: 8px 20px; cursor: pointer;">دخول</button>
-                <button onclick="closeAdminModal()" style="background: #dc3545; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer;">إغلاق</button>
-            </div>
-        </div>
+<div class="container">
+    <a href="index.html" class="back-link">← العودة للموقع الرئيسي</a>
+    <h2 style="color: #d4af37; margin-top: 0;">لوحة إدارة معرض الصور السحابية ⚜️</h2>
+    
+    <div>
+        <input type="hidden" id="editDocId" value="">
+        <input type="hidden" id="currentImgUrl" value="">
+        <input type="text" id="imgTitle" placeholder="عنوان النشاط (مثلاً: معسكر الصيف)">
+        <input type="text" id="imgSub" placeholder="وصف قصير (مثلاً: نتعلم ونكتشف)">
+        <br>
+        <input type="file" id="imgFile" accept="image/*" style="width: 87%;">
+        <br><br>
+        <button class="btn-add" id="saveBtn" onclick="savePhoto()">➕ رفع وحفظ الصورة</button>
+        <button onclick="resetForm()" style="background:#555; color:#fff; display:none;" id="cancelBtn">إلغاء التعديل</button>
+        <p id="statusMsg"></p>
     </div>
 
-    <!-- عارض الصور -->
-    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="عارض الصور">
-        <button class="lightbox-close" id="closeLightbox" type="button" aria-label="إغلاق الصورة">×</button>
-        <button class="lightbox-nav lightbox-prev" id="prevImage" type="button" aria-label="الصورة السابقة">›</button>
-        <figure class="lightbox-figure">
-            <img id="lightboxImage" src="" alt="صورة مكبرة">
-            <figcaption id="lightboxCaption"></figcaption>
-        </figure>
-        <button class="lightbox-nav lightbox-next" id="nextImage" type="button" aria-label="الصورة التالية">‹</button>
-        <p class="lightbox-counter" id="lightboxCounter"></p>
-    </div>
+    <div class="grid" id="galleryList">جاري تحميل الصور...</div>
+</div>
 
-    <button class="back-to-top" id="backToTop" type="button" aria-label="العودة لأعلى الصفحة">↑</button>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-    <!-- جلب الصور من Firebase -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    const firebaseConfig = {
+        apiKey: "AIzaSyC_Ddv9VnsS_dSjaNQB49pabrJiCi3JTdI",
+        authDomain: "kashfa-albatal.firebaseapp.com",
+        projectId: "kashfa-albatal",
+        storageBucket: "kashfa-albatal.firebasestorage.app",
+        messagingSenderId: "99518755124",
+        appId: "1:99518755124:web:4f622095052f5c767bf561",
+        measurementId: "G-06R1YN3FWE"
+    };
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyC_Ddv9VnsS_dSjaNQB49pabrJiCi3JTdI",
-            authDomain: "kashfa-albatal.firebaseapp.com",
-            projectId: "kashfa-albatal",
-            storageBucket: "kashfa-albatal.firebasestorage.app",
-            messagingSenderId: "99518755124",
-            appId: "1:99518755124:web:4f622095052f5c767bf561",
-            measurementId: "G-06R1YN3FWE"
-        };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const galleryCol = collection(db, "gallery");
+    const statusMsg = document.getElementById('statusMsg');
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        async function fetchGallery() {
-            const grid = document.getElementById('mainGalleryGrid');
-            if (!grid) return;
-
-            try {
-                const q = query(collection(db, "gallery"), orderBy("createdAt", "desc"));
-                const snapshot = await getDocs(q);
-
-                snapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    const btn = document.createElement('button');
-                    btn.className = 'gallery-item reveal visible';
-                    btn.type = 'button';
-                    btn.setAttribute('data-image', data.imageUrl);
-                    btn.innerHTML = `
-                        <img src="${data.imageUrl}" alt="${data.title}" loading="lazy">
-                        <span class="gallery-caption">
-                            <span><strong>${data.title}</strong><small>${data.subtitle || ''}</small></span>
-                            <span class="gallery-zoom">＋</span>
-                        </span>
-                    `;
-                    grid.appendChild(btn);
-                });
-            } catch (e) {
-                console.error("خطأ في جلب الصور:", e);
-            }
-        }
-
-        fetchGallery();
-    </script>
-
-    <!-- أكواد JavaScript للكويز ونموذج التواصل ولوحة القادة -->
-    <script>
-        function openAdminModal() {
-            document.getElementById('adminModal').style.display = 'flex';
-            document.getElementById('adminPassInput').value = '';
-            document.getElementById('adminPassError').style.display = 'none';
-        }
-
-        function closeAdminModal() {
-            document.getElementById('adminModal').style.display = 'none';
-        }
-
-        function verifyAdminPass() {
-            const correctPass = "123456"; // غيّر كلمة السر من هنا
-            const inputPass = document.getElementById('adminPassInput').value;
-            if (inputPass === correctPass) {
-                window.location.href = "admin.html";
-            } else {
-                document.getElementById('adminPassError').style.display = 'block';
-            }
-        }
-
-        const quizData = [
-            {
-                question: "ما هو شعار الكشافة الرسمي؟",
-                options: ["دايماً مستعدين", "إيد واحدة", "العمل الجاد", "الصدق دايماً"],
-                correct: 0
-            },
-            {
-                question: "متى تأسست فرقة كشافة البطل؟",
-                options: ["2020", "2023", "2025", "2026"],
-                correct: 2
-            },
-            {
-                question: "ما هي العقدة الأساسية المستعملة في ربط الحبال؟",
-                options: ["العقدة الأفقية", "العقدة التوتية", "عقدة الصياد", "العقدة الوتدية"],
-                correct: 0
-            }
-        ];
-
-        let currentQuestionIndex = 0;
-        let score = 0;
-
-        const questionText = document.getElementById('questionText');
-        const optionsContainer = document.getElementById('optionsContainer');
-        const nextBtn = document.getElementById('nextBtn');
-        const quizBox = document.getElementById('quizBox');
-        const resultBox = document.getElementById('resultBox');
-        const scoreText = document.getElementById('scoreText');
-        const feedbackText = document.getElementById('feedbackText');
-
-        function loadQuestion() {
-            resetState();
-            let currentQuiz = quizData[currentQuestionIndex];
-            if (questionText) {
-                questionText.innerText = `${currentQuestionIndex + 1}. ${currentQuiz.question}`;
-            }
-
-            currentQuiz.options.forEach((option, index) => {
-                const button = document.createElement('button');
-                button.innerText = option;
-                button.style.padding = "12px";
-                button.style.background = "#20113f";
-                button.style.color = "#fff";
-                button.style.border = "1px solid #3d2375";
-                button.style.borderRadius = "8px";
-                button.style.cursor = "pointer";
-                button.style.fontFamily = "'Cairo', sans-serif";
-                button.style.fontSize = "1rem";
-                button.style.textAlign = "right";
-                button.addEventListener('click', () => selectOption(index, button));
-                optionsContainer.appendChild(button);
-            });
-        }
-
-        function resetState() {
-            if (nextBtn) nextBtn.style.display = 'none';
-            while (optionsContainer && optionsContainer.firstChild) {
-                optionsContainer.removeChild(optionsContainer.firstChild);
-            }
-        }
-
-        function selectOption(selectedIndex, selectedButton) {
-            const correctIndex = quizData[currentQuestionIndex].correct;
-            const buttons = optionsContainer.querySelectorAll('button');
-
-            buttons.forEach((btn, index) => {
-                btn.disabled = true;
-                if (index === correctIndex) {
-                    btn.style.backgroundColor = '#28a745';
-                    btn.style.color = '#fff';
-                }
-            });
-
-            if (selectedIndex === correctIndex) {
-                score++;
-            } else {
-                selectedButton.style.backgroundColor = '#dc3545';
-                selectedButton.style.color = '#fff';
-            }
-
-            if (currentQuestionIndex < quizData.length - 1) {
-                if (nextBtn) nextBtn.style.display = 'block';
-            } else {
-                setTimeout(showResult, 1000);
-            }
-        }
-
-        if (nextBtn) {
-            nextBtn.addEventListener('click', () => {
-                currentQuestionIndex++;
-                loadQuestion();
-            });
-        }
-
-        function showResult() {
-            if (quizBox) quizBox.style.display = 'none';
-            if (resultBox) resultBox.style.display = 'block';
-            if (scoreText) scoreText.innerText = `درجتك هي: ${score} من ${quizData.length}`;
-            if (feedbackText) {
-                if (score === quizData.length) {
-                    feedbackText.innerText = "ممتاز! أنت كشاف بطل حقيقي ⚜️";
-                } else {
-                    feedbackText.innerText = "محاولة جيدة، راجع دروس الكشافة وجرب مرة أخرى!";
-                }
-            }
-        }
-
-        function restartQuiz() {
-            currentQuestionIndex = 0;
-            score = 0;
-            if (resultBox) resultBox.style.display = 'none';
-            if (quizBox) quizBox.style.display = 'block';
-            loadQuestion();
-        }
-
-        if (questionText) {
-            loadQuestion();
-        }
-
-        const contactForm = document.getElementById('contactForm');
-        const formStatus = document.getElementById('formStatus');
-
-        if (contactForm) {
-            contactForm.addEventListener('submit', async function (event) {
-                event.preventDefault();
-                const data = new FormData(event.target);
-                if (formStatus) formStatus.innerText = "جاري الإرسال...";
-
-                try {
-                    const response = await fetch(event.target.action, {
-                        method: contactForm.method,
-                        body: data,
-                        headers: {'Accept': 'application/json'}
-                    });
-
-                    if (response.ok) {
-                        if (formStatus) {
-                            formStatus.innerText = "تم إرسال بياناتك بنجاح! سنتواصل معك قريباً ⚜️";
-                            formStatus.style.color = "#28a745";
-                        }
-                        contactForm.reset();
+    function compressImageToDataUrl(file, maxWidth = 900, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1, maxWidth / img.width);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                    if (dataUrl.length > 750000) {
+                        resolve(canvas.toDataURL('image/jpeg', 0.5));
                     } else {
-                        if (formStatus) {
-                            formStatus.innerText = "عذراً، حدثت مشكلة أثناء الإرسال.";
-                            formStatus.style.color = "#dc3545";
-                        }
+                        resolve(dataUrl);
                     }
-                } catch (error) {
-                    if (formStatus) {
-                        formStatus.innerText = "حدث خطأ في الشبكة، حاول مرة أخرى.";
-                        formStatus.style.color = "#dc3545";
-                    }
-                }
+                };
+                img.onerror = () => reject(new Error("تعذر قراءة ملف الصورة"));
+                img.src = e.target.result;
+            };
+            reader.onerror = () => reject(new Error("تعذر فتح الملف"));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function loadPhotos() {
+        const list = document.getElementById('galleryList');
+        list.innerHTML = 'جاري التحديث...';
+        try {
+            const q = query(galleryCol, orderBy("createdAt", "desc"));
+            const snapshot = await getDocs(q);
+            list.innerHTML = '';
+
+            if (snapshot.empty) {
+                list.innerHTML = '<p style="grid-column: 1/-1; color: #aaa;">لا توجد صور مضافة بعد.</p>';
+                return;
+            }
+
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                const id = docSnap.id;
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${data.imageUrl}" alt="${data.title}">
+                    <h4 style="margin:8px 0 4px;">${data.title}</h4>
+                    <small style="color:#ccc; display:block; margin-bottom:10px;">${data.subtitle || ''}</small>
+                    <button class="btn-edit">✏️ تعديل</button>
+                    <button class="btn-del">🗑️ حذف</button>
+                `;
+                card.querySelector('.btn-edit').onclick = () => startEdit(id, data);
+                card.querySelector('.btn-del').onclick = () => removePhoto(id);
+                list.appendChild(card);
             });
+        } catch (err) {
+            list.innerHTML = '<p style="color:#dc3545;">تعذر تحميل الصور: ' + err.message + '</p>';
         }
-    </script>
+    }
 
-    <!-- زر الواتساب التفاعلي العائم -->
-    <a href="https://wa.me/201009861073?text=سلام%20نعمة،%20عايز%20استفسر%20عن%20انضمام%20لكشافة%20البطل"
-        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="whatsapp-icon">
-            <path fill="currentColor"
-                d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
-        </svg>
-        <span class="whatsapp-tooltip">تواصل مع القائد ⚜️</span>
-    </a>
+    window.savePhoto = async function() {
+        const title = document.getElementById('imgTitle').value.trim();
+        const subtitle = document.getElementById('imgSub').value.trim();
+        const fileInput = document.getElementById('imgFile');
+        const editId = document.getElementById('editDocId').value;
+        let imageUrl = document.getElementById('currentImgUrl').value;
+
+        if (!title) return alert("اكتب عنوان الصورة أولاً!");
+        if (!editId && fileInput.files.length === 0) return alert("اختر صورة لرفعها!");
+
+        statusMsg.innerText = "جاري تجهيز وحفظ الصورة... ⏳";
+
+        try {
+            if (fileInput.files.length > 0) {
+                imageUrl = await compressImageToDataUrl(fileInput.files[0]);
+            }
+
+            if (editId) {
+                await updateDoc(doc(db, "gallery", editId), { title, subtitle, imageUrl });
+                statusMsg.innerText = "تم تعديل الصورة بنجاح! ✅";
+            } else {
+                await addDoc(galleryCol, {
+                    title,
+                    subtitle,
+                    imageUrl,
+                    createdAt: serverTimestamp()
+                });
+                statusMsg.innerText = "تم رفع الصورة ونشرها في الموقع! ✅";
+            }
+
+            window.resetForm();
+            loadPhotos();
+        } catch (err) {
+            console.error(err);
+            statusMsg.innerText = "حدث خطأ أثناء الحفظ: " + err.message;
+        }
+    };
+
+    function startEdit(id, data) {
+        document.getElementById('editDocId').value = id;
+        document.getElementById('currentImgUrl').value = data.imageUrl;
+        document.getElementById('imgTitle').value = data.title;
+        document.getElementById('imgSub').value = data.subtitle || '';
+        document.getElementById('saveBtn').innerText = '💾 حفظ التعديلات';
+        document.getElementById('cancelBtn').style.display = 'inline-block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.resetForm = function() {
+        document.getElementById('editDocId').value = '';
+        document.getElementById('currentImgUrl').value = '';
+        document.getElementById('imgTitle').value = '';
+        document.getElementById('imgSub').value = '';
+        document.getElementById('imgFile').value = '';
+        document.getElementById('saveBtn').innerText = '➕ رفع وحفظ الصورة';
+        document.getElementById('cancelBtn').style.display = 'none';
+    };
+
+    async function removePhoto(id) {
+        if (confirm("متأكد إنك عايز تحذف الصورة دي نهائياً من الموقع؟")) {
+            statusMsg.innerText = "جاري الحذف...";
+            await deleteDoc(doc(db, "gallery", id));
+            statusMsg.innerText = "تم الحذف بنجاح! 🗑️";
+            loadPhotos();
+        }
+    }
+
+    loadPhotos();
+</script>
 </body>
-
 </html>
