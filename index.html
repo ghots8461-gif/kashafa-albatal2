@@ -13,6 +13,8 @@
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <!-- استدعاء أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
@@ -45,6 +47,11 @@
             <a href="#leaders" class="nav-link">فريقنا</a>
             <a href="#contact" class="nav-link">انضم إلينا</a>
             <a href="#quiz" class="nav-link">الاختبار</a>
+            <!-- أداة لوحة تحكم القادة في القائمة -->
+            <button onclick="openAdminModal()" class="nav-link"
+                style="background:none; border:none; color:inherit; cursor:pointer; font-family:inherit; font-size:inherit;">
+                <i class="fa-solid fa-user-shield"></i> لوحة القادة
+            </button>
         </nav>
     </header>
 
@@ -354,7 +361,7 @@
             </div>
         </section>
 
-        <!-- قسم الاختبار الكشفي التفاعلي (في آخر الصفحة) -->
+        <!-- قسم الاختبار الكشفي التفاعلي -->
         <section class="section quiz-section" id="quiz" style="padding: 60px 20px; text-align: center;">
             <div class="section-title reveal">
                 <p class="eyebrow">اختبر معلوماتك</p>
@@ -398,9 +405,34 @@
         </a>
         <p>كنيسة الشهيد العظيم مارجرجس — قنا</p>
         <p>تأسست عام 2025</p>
+        <div style="margin-top: 15px;">
+            <button onclick="openAdminModal()"
+                style="background: none; border: 1px solid var(--gold-color, #d4af37); color: var(--gold-color, #d4af37); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-family: inherit;">
+                <i class="fa-solid fa-lock"></i> لوحة تحكم القادة
+            </button>
+        </div>
         <div class="footer-divider"></div>
-        <p class="copyright">© <span id="year"></span> كشافة البطل — جميع الحقوق محفوظة</p>
+        <p class="copyright">© <span id="year"></span> كشافة البطل —جميع الحقوق محفوظة</p>
     </footer>
+
+    <!-- نافذة دخول لوحة التحكم بكلمة سر -->
+    <div id="adminModal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
+        <div
+            style="background: #190c33; border: 1px solid #d4af37; padding: 30px; border-radius: 16px; width: 90%; max-width: 360px; text-align: center; color: #fff;">
+            <h3 style="color: #d4af37; margin-top: 0;">دخول القادة 🔑</h3>
+            <p style="font-size: 0.9rem;">أدخل كلمة السر للانتقال للوحة الإدارة:</p>
+            <input type="password" id="adminPassInput" placeholder="كلمة السر"
+                style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #3d2375; background: #14092a; color: #fff; margin-bottom: 10px; text-align: center;">
+            <p id="adminPassError" style="color: #dc3545; display: none; font-size: 0.85rem;">كلمة السر خاطئة!</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="verifyAdminPass()" class="btn btn-gold"
+                    style="padding: 8px 20px; cursor: pointer;">دخول</button>
+                <button onclick="closeAdminModal()"
+                    style="background: #dc3545; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer;">إغلاق</button>
+            </div>
+        </div>
+    </div>
 
     <!-- عارض الصور -->
     <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="عارض الصور">
@@ -416,8 +448,31 @@
 
     <button class="back-to-top" id="backToTop" type="button" aria-label="العودة لأعلى الصفحة">↑</button>
 
-    <!-- أكواد JavaScript للكويز ونموذج التواصل -->
+    <!-- أكواد JavaScript للكويز ونموذج التواصل ولوحة القادة -->
     <script>
+        // دالة فتح نافذة دخول القادة
+        function openAdminModal() {
+            document.getElementById('adminModal').style.display = 'flex';
+            document.getElementById('adminPassInput').value = '';
+            document.getElementById('adminPassError').style.display = 'none';
+        }
+
+        // دالة إغلاق النافذة
+        function closeAdminModal() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        // دالة التحقق من كلمة السر
+        function verifyAdminPass() {
+            const correctPass = "123456"; // يمكنك تغيير كلمة السر من هنا
+            const inputPass = document.getElementById('adminPassInput').value;
+            if (inputPass === correctPass) {
+                window.location.href = "admin.html"; // اسم صفحة لوحة التحكم
+            } else {
+                document.getElementById('adminPassError').style.display = 'block';
+            }
+        }
+
         const quizData = [
             {
                 question: "ما هو شعار الكشافة الرسمي؟",
@@ -574,8 +629,9 @@
             });
         }
     </script>
+
     <!-- زر الواتساب التفاعلي العائم -->
-     <a href="https://wa.me/201009861073?text=سلام%20نعمة،%20عايز%20استفسر%20عن%20انضمام%20لكشافة%20البطل"
+    <a href="https://wa.me/201009861073?text=سلام%20نعمة،%20عايز%20استفسر%20عن%20انضمام%20لكشافة%20البطل"
         class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="whatsapp-icon">
             <path fill="currentColor"
