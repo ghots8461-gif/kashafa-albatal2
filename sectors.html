@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القطاعات وحوار القادة - كشافة البطل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f6f4fb;
+            color: #1f1635;
+            margin: 0;
+            padding: 30px 18px 60px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #20113f;
+            background: #ffffff;
+            border: 1px solid #d4af37;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .back-btn:hover {
+            background: #d4af37;
+            color: #14092a;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            font-size: 2rem;
+            color: #20113f;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #5a5270;
+        }
+
+        .sector-block {
+            background: #ffffff;
+            border: 1px solid #e5def5;
+            border-radius: 20px;
+            padding: 26px 22px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(32, 17, 63, 0.05);
+        }
+
+        .sector-title {
+            margin: 0 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d4af37;
+            color: #20113f;
+            font-size: 1.45rem;
+            font-weight: 800;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .person-card {
+            background: #faf8ff;
+            border: 1px solid #e6dff7;
+            border-radius: 16px;
+            padding: 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .person-card:hover {
+            transform: translateY(-4px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 22px rgba(32, 17, 63, 0.08);
+        }
+
+        .person-photo {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #d4af37;
+            display: block;
+            margin: 0 auto 12px;
+            background: #ece6fa;
+        }
+
+        .person-name {
+            margin: 4px 0 6px;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #20113f;
+        }
+
+        .person-role {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.16);
+            color: #6b5208;
+            padding: 2px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .card-hint {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: #6f658a;
+            font-weight: 600;
+        }
+
+        /* نافذة حوار القائد */
+        .dialogue-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 9, 42, 0.72);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .dialogue-modal.open {
+            display: flex;
+        }
+
+        .dialogue-box {
+            background: #ffffff;
+            color: #1f1635;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            background: #f3effc;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #20113f;
+            cursor: pointer;
+        }
+
+        .modal-photo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #d4af37;
+            margin: 0 auto 10px;
+            display: block;
+        }
+
+        .modal-name {
+            margin: 4px 0;
+            font-size: 1.35rem;
+            color: #20113f;
+        }
+
+        .modal-meta {
+            color: #6b5208;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .dialogue-quote {
+            background: #faf8ff;
+            border: 1px solid #e6dff7;
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 0.96rem;
+            line-height: 1.7;
+            color: #261b3d;
+            margin-bottom: 16px;
+            text-align: right;
+        }
+
+        .question-form {
+            text-align: right;
+        }
+
+        .question-form label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #20113f;
+        }
+
+        .question-form textarea {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #cfc4ea;
+            padding: 10px;
+            font-family: 'Cairo', sans-serif;
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        .send-btn {
+            margin-top: 10px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: #20113f;
+            color: #d4af37;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            background: #d4af37;
+            color: #14092a;
+        }
+
+        .feedback-msg {
+            margin-top: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #1b7a3d;
+            min-height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html#leaders" class="back-btn">← العودة إلى القادة والأفراد</a>
+        </div>
+
+        <header class="page-header">
+            <h1>قطاعات وحوار القادة ⚜️</h1>
+            <p>اضغط على أي كارت لفتح حوار القائد أو إرسال سؤال له</p>
+        </header>
+
+        <!-- قطاع ابتدائي -->
+        <section class="sector-block" id="primary">
+            <h2 class="sector-title">قطاع ابتدائي</h2>
+            <div class="cards-grid">
+                <article class="person-card" data-name="اسم الشخص 1" data-sector="قطاع ابتدائي"
+                    data-role="مسؤول قطاع ابتدائي" data-photo="logo.jpg"
+                    data-note="أهلاً بكم في قطاع ابتدائي، نسعى لتعليم الأشبال والزهرات أساسيات الكشافة بروح المحبة واللعب الهادف.">
+                    <img src="logo.jpg" alt="اسم الشخص 1" class="person-photo">
+                    <h3 class="person-name">اسم الشخص 1</h3>
+                    <span class="person-role">مسؤول قطاع</span>
+                    <span class="card-hint">اضغط لفتح الحوار</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- قطاع إعدادي -->
+        <section class="sector-block" id="prep">
+            <h2 class="sector-title">قطاع إعدادي</h2>
+            <div class="cards-grid">
+                <article class="person-card" data-name="جانيت جوزيف" data-sector="قطاع إعدادي" data-role="شفتان"
+                    data-photo="jannet-joseph.jpg"
+                    data-note="حوار قطاع إعدادي مع جانيت جوزيف: نعمل معاً على بناء شخصية قوية ومهارات كشفية عملية لكل فرد.">
+                    <img src="jannet-joseph.jpg" alt="جانيت جوزيف" class="person-photo">
+                    <h3 class="person-name">جانيت جوزيف</h3>
+                    <span class="person-role">شفتان</span>
+                    <span class="card-hint">اضغط لفتح الحوار</span>
+                </article>
+
+                <article class="person-card" data-name="ماريان وجيه" data-sector="قطاع إعدادي" data-role="شفتان"
+                    data-photo="marian-wageh.jpg"
+                    data-note="حوار قطاع إعدادي مع ماريان وجيه: روح الفريق والتعاون والالتزام هي أساس نجاحنا في كل نشاط.">
+                    <img src="marian-wageh.jpg" alt="ماريان وجيه" class="person-photo">
+                    <h3 class="person-name">ماريان وجيه</h3>
+                    <span class="person-role">شفتان</span>
+                    <span class="card-hint">اضغط لفتح الحوار</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- قطاع ثانوي -->
+        <section class="sector-block" id="secondary">
+            <h2 class="sector-title">قطاع ثانوي</h2>
+            <div class="cards-grid">
+                <article class="person-card" data-name="اسم الشخص 1" data-sector="قطاع ثانوي"
+                    data-role="مسؤول قطاع ثانوي" data-photo="logo.jpg"
+                    data-note="أهلاً بكم في قطاع ثانوي، نركز على القيادة والخدمة المجتمعية وتحمل المسؤولية.">
+                    <img src="logo.jpg" alt="اسم الشخص 1" class="person-photo">
+                    <h3 class="person-name">اسم الشخص 1</h3>
+                    <span class="person-role">مسؤول قطاع</span>
+                    <span class="card-hint">اضغط لفتح الحوار</span>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <!-- نافذة الحوار عند الضغط على الكارت -->
+    <div class="dialogue-modal" id="dialogueModal" aria-hidden="true">
+        <div class="dialogue-box">
+            <button type="button" class="close-modal" id="closeDialogueBtn" aria-label="إغلاق">×</button>
+            <img src="" alt="" id="modalPhoto" class="modal-photo">
+            <h2 id="modalName" class="modal-name"></h2>
+            <div id="modalMeta" class="modal-meta"></div>
+            <div id="modalNote" class="dialogue-quote"></div>
+
+            <form class="question-form" id="leaderQuestionForm">
+                <label for="leaderQuestionInput">اكتب سؤالك أو رسالتك في الحوار:</label>
+                <textarea id="leaderQuestionInput" placeholder="اكتب رسالتك هنا..."></textarea>
+                <button type="submit" class="send-btn">إرسال داخل الحوار</button>
+                <div id="dialogueFeedback" class="feedback-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('dialogueModal');
+        const closeBtn = document.getElementById('closeDialogueBtn');
+        const modalPhoto = document.getElementById('modalPhoto');
+        const modalName = document.getElementById('modalName');
+        const modalMeta = document.getElementById('modalMeta');
+        const modalNote = document.getElementById('modalNote');
+        const questionForm = document.getElementById('leaderQuestionForm');
+        const questionInput = document.getElementById('leaderQuestionInput');
+        const feedback = document.getElementById('dialogueFeedback');
+
+        let activeLeaderName = '';
+
+        document.querySelectorAll('.person-card').forEach((card) => {
+            card.addEventListener('click', () => {
+                activeLeaderName = card.dataset.name || '';
+                modalPhoto.src = card.dataset.photo || 'logo.jpg';
+                modalPhoto.alt = activeLeaderName;
+                modalName.textContent = activeLeaderName;
+                modalMeta.textContent = `${card.dataset.sector || ''} — ${card.dataset.role || ''}`;
+                modalNote.textContent = card.dataset.note || '';
+                questionInput.value = '';
+                feedback.textContent = '';
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        function closeDialogue() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        closeBtn.addEventListener('click', closeDialogue);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDialogue();
+        });
+
+        questionForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = questionInput.value.trim();
+            if (!text) {
+                feedback.style.color = '#b3261e';
+                feedback.textContent = 'اكتب رسالة أو سؤالاً أولاً.';
+                return;
+            }
+            feedback.style.color = '#1b7a3d';
+            feedback.textContent = `تم تسجيل رسالتك لحوار "${activeLeaderName}".`;
+            questionInput.value = '';
+        });
+    </script>
+</body>
+
+</html>
