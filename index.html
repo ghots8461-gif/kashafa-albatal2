@@ -13,7 +13,6 @@
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
-    <!-- استدعاء أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
@@ -45,10 +44,9 @@
             <a href="#learning" class="nav-link">تعليم الكشافة</a>
             <a href="#gallery" class="nav-link">معرض الصور</a>
             <a href="#leaders" class="nav-link">فريقنا</a>
-            <a href="leaders.html" class="nav-link">حوار القادة</a>
+            <a href="sectors.html" class="nav-link">حوار القادة</a>
             <a href="#contact" class="nav-link">انضم إلينا</a>
             <a href="#quiz" class="nav-link">الاختبار</a>
-            <!-- أداة لوحة تحكم القادة في القائمة -->
             <button onclick="openAdminModal()" class="nav-link"
                 style="background:none; border:none; color:inherit; cursor:pointer; font-family:inherit; font-size:inherit;">
                 <i class="fa-solid fa-user-shield"></i> لوحة القادة
@@ -57,7 +55,6 @@
     </header>
 
     <main>
-        <!-- الواجهة الرئيسية -->
         <section class="hero" id="home">
             <div class="hero-overlay"></div>
             <div class="hero-decoration decoration-one"></div>
@@ -101,7 +98,6 @@
             </a>
         </section>
 
-        <!-- من نحن -->
         <section class="section about" id="about">
             <div class="section-title reveal">
                 <p class="eyebrow">حكايتنا</p>
@@ -148,7 +144,6 @@
             </div>
         </section>
 
-        <!-- تاريخ الفرقة -->
         <section class="section history" id="history">
             <div class="section-title reveal">
                 <p class="eyebrow">من البداية</p>
@@ -169,7 +164,6 @@
             </div>
         </section>
 
-        <!-- الأنشطة -->
         <section class="section activities" id="activities">
             <div class="section-title reveal">
                 <p class="eyebrow">نتعلم بالممارسة</p>
@@ -213,7 +207,6 @@
             </div>
         </section>
 
-        <!-- تعليم الكشافة -->
         <section class="section learning" id="learning">
             <div class="section-title reveal">
                 <p class="eyebrow">اتعلم مهارة جديدة</p>
@@ -261,7 +254,6 @@
             </div>
         </section>
 
-        <!-- معرض الصور -->
         <section class="section gallery" id="gallery">
             <div class="section-title reveal">
                 <p class="eyebrow">ذكرياتنا</p>
@@ -291,7 +283,6 @@
             </div>
         </section>
 
-        <!-- القادة والأفراد -->
         <section class="section leaders" id="leaders">
             <div class="section-title reveal">
                 <p class="eyebrow">روح الفريق</p>
@@ -308,12 +299,12 @@
                     <p>قائد الفرقة</p>
                 </article>
 
-                <article class="card team-card reveal">
+                <a href="sectors.html" class="card team-card reveal" style="text-decoration:none; color:inherit;">
                     <div class="person-icon">✦</div>
                     <span class="team-role">تنظيم</span>
                     <h3>اسم المسؤول</h3>
                     <p>مسؤول الأنشطة</p>
-                </article>
+                </a>
 
                 <article class="card team-card reveal">
                     <div class="person-icon">♙</div>
@@ -324,7 +315,6 @@
             </div>
         </section>
 
-        <!-- قسم التواصل والانضمام المربوط بـ Formspree -->
         <section class="section contact-section" id="contact" style="padding: 60px 20px; text-align: center;">
             <div class="section-title reveal">
                 <p class="eyebrow">انضم إلينا</p>
@@ -362,7 +352,6 @@
             </div>
         </section>
 
-        <!-- قسم الاختبار الكشفي التفاعلي -->
         <section class="section quiz-section" id="quiz" style="padding: 60px 20px; text-align: center;">
             <div class="section-title reveal">
                 <p class="eyebrow">اختبر معلوماتك</p>
@@ -389,7 +378,6 @@
             </div>
         </section>
 
-        <!-- الختام -->
         <section class="join reveal">
             <div class="join-decoration">⚜</div>
             <p class="eyebrow">رحلتنا مستمرة</p>
@@ -416,7 +404,6 @@
         <p class="copyright">© <span id="year"></span> كشافة البطل —جميع الحقوق محفوظة</p>
     </footer>
 
-    <!-- نافذة دخول لوحة التحكم بكلمة سر -->
     <div id="adminModal"
         style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
         <div
@@ -435,7 +422,6 @@
         </div>
     </div>
 
-    <!-- عارض الصور -->
     <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="عارض الصور">
         <button class="lightbox-close" id="closeLightbox" type="button" aria-label="إغلاق الصورة">×</button>
         <button class="lightbox-nav lightbox-prev" id="prevImage" type="button" aria-label="الصورة السابقة">›</button>
@@ -449,7 +435,6 @@
 
     <button class="back-to-top" id="backToTop" type="button" aria-label="العودة لأعلى الصفحة">↑</button>
 
-    <!-- جلب الصور من Firebase Firestore -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -498,26 +483,22 @@
         fetchGallery();
     </script>
 
-    <!-- أكواد JavaScript للكويز ونموذج التواصل ولوحة القادة -->
     <script>
-        // دالة فتح نافذة دخول القادة
         function openAdminModal() {
             document.getElementById('adminModal').style.display = 'flex';
             document.getElementById('adminPassInput').value = '';
             document.getElementById('adminPassError').style.display = 'none';
         }
 
-        // دالة إغلاق النافذة
         function closeAdminModal() {
             document.getElementById('adminModal').style.display = 'none';
         }
 
-        // دالة التحقق من كلمة السر
         function verifyAdminPass() {
-            const correctPass = "123456"; // يمكنك تغيير كلمة السر من هنا
+            const correctPass = "123456";
             const inputPass = document.getElementById('adminPassInput').value;
             if (inputPass === correctPass) {
-                window.location.href = "admin.html"; // اسم صفحة لوحة التحكم
+                window.location.href = "admin.html";
             } else {
                 document.getElementById('adminPassError').style.display = 'block';
             }
@@ -641,7 +622,6 @@
             loadQuestion();
         }
 
-        // معالجة إرسال النموذج عبر Formspree
         const contactForm = document.getElementById('contactForm');
         const formStatus = document.getElementById('formStatus');
 
@@ -680,7 +660,6 @@
         }
     </script>
 
-    <!-- زر الواتساب التفاعلي العائم -->
     <a href="https://wa.me/201009861073?text=سلام%20نعمة،%20عايز%20استفسر%20عن%20انضمام%20لكشافة%20البطل"
         class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="whatsapp-icon">
