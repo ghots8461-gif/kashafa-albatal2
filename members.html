@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أفراد الفرقة - كشافة البطل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f6f4fb;
+            color: #1f1635;
+            margin: 0;
+            padding: 30px 18px 60px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #20113f;
+            background: #ffffff;
+            border: 1px solid #d4af37;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .back-btn:hover {
+            background: #d4af37;
+            color: #14092a;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            font-size: 2rem;
+            color: #20113f;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #5a5270;
+        }
+
+        .sector-block {
+            background: #ffffff;
+            border: 1px solid #e5def5;
+            border-radius: 20px;
+            padding: 26px 22px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(32, 17, 63, 0.05);
+        }
+
+        .sector-title {
+            margin: 0 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d4af37;
+            color: #20113f;
+            font-size: 1.45rem;
+            font-weight: 800;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .person-card {
+            background: #faf8ff;
+            border: 1px solid #e6dff7;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .person-card:hover {
+            transform: translateY(-4px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 22px rgba(32, 17, 63, 0.08);
+        }
+
+        .person-photo {
+            width: 100%;
+            height: 210px;
+            border-radius: 12px;
+            object-fit: contain;
+            border: 2px solid #d4af37;
+            display: block;
+            margin: 0 auto 12px;
+            background: #20113f;
+        }
+
+        .person-name {
+            margin: 4px 0 6px;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #20113f;
+        }
+
+        .person-role {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.16);
+            color: #6b5208;
+            padding: 2px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html#leaders" class="back-btn">← العودة إلى القادة والأفراد</a>
+        </div>
+
+        <header class="page-header">
+            <h1>أفراد الفرقة - كشافة البطل ⚜️</h1>
+            <p>أسرة كشافة البطل مقسمة حسب القطاعات</p>
+        </header>
+
+        <!-- قطاع ابتدائي -->
+        <section class="sector-block" id="primary">
+            <h2 class="sector-title">قطاع ابتدائي</h2>
+            <div class="cards-grid">
+                <!-- سيتم إضافة أفراد قطاع ابتدائي هنا -->
+            </div>
+        </section>
+
+        <!-- قطاع إعدادي -->
+        <section class="sector-block" id="prep">
+            <h2 class="sector-title">قطاع إعدادي</h2>
+            <div class="cards-grid">
+                <!-- سيتم إضافة أفراد قطاع إعدادي هنا -->
+            </div>
+        </section>
+
+        <!-- قطاع ثانوي -->
+        <section class="sector-block" id="secondary">
+            <h2 class="sector-title">قطاع ثانوي</h2>
+            <div class="cards-grid">
+                <article class="person-card">
+                    <img src="bishoy-ibrahim.jpeg" alt="بيشوي إبراهيم" class="person-photo">
+                    <h3 class="person-name">بيشوي إبراهيم</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="dolagy-farg.jpeg" alt="دولاجي فرج" class="person-photo">
+                    <h3 class="person-name">دولاجي فرج</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="ereny-adel.jpeg" alt="إيريني عادل" class="person-photo">
+                    <h3 class="person-name">إيريني عادل</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="ereny-bahaa.jpeg" alt="إيريني بهاء" class="person-photo">
+                    <h3 class="person-name">إيريني بهاء</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="felopater-mourad.jpeg" alt="فيلوباتير مراد" class="person-photo">
+                    <h3 class="person-name">فيلوباتير مراد</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="geula-rdy.jpeg" alt="جوليا راضي" class="person-photo">
+                    <h3 class="person-name">جوليا راضي</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="makarios-ghtas.jpeg" alt="مكاريوس غطاس" class="person-photo">
+                    <h3 class="person-name">مكاريوس غطاس</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="makarious-isaac.jpeg" alt="مكاريوس إسحاق" class="person-photo">
+                    <h3 class="person-name">مكاريوس إسحاق</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="jessica-kareem.jpeg" alt="جيسيكا كريم" class="person-photo">
+                    <h3 class="person-name">جيسيكا كريم</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="joneer-romany.jpeg" alt="جونير روماني" class="person-photo">
+                    <h3 class="person-name">جونير روماني</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="jossia-gerges.jpeg" alt="جوسيا جرجس" class="person-photo">
+                    <h3 class="person-name">جوسيا جرجس</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="mariam-samy.jpeg" alt="مريم سامي" class="person-photo">
+                    <h3 class="person-name">مريم سامي</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="mariam-melad.jpeg" alt="مريم ميلاد" class="person-photo">
+                    <h3 class="person-name">مريم ميلاد</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="mariam-melad-bedaba.jpeg" alt="مريم ميلاد بدابا" class="person-photo">
+                    <h3 class="person-name">مريم ميلاد بدابا</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="martina-karm.jpeg" alt="مارتينا كرم" class="person-photo">
+                    <h3 class="person-name">مارتينا كرم</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="marina-hanna.jpeg" alt="مارينا حنا" class="person-photo">
+                    <h3 class="person-name">مارينا حنا</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="mario-shenouda.jpeg" alt="ماريو شنودة" class="person-photo">
+                    <h3 class="person-name">ماريو شنودة</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="mohrael-elias.jpeg" alt="مهرائيل إلياس" class="person-photo">
+                    <h3 class="person-name">مهرائيل إلياس</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="mokhles-samir.jpeg" alt="مخلص سمير" class="person-photo">
+                    <h3 class="person-name">مخلص سمير</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="pola-magdy.jpeg" alt="بولا مجدي" class="person-photo">
+                    <h3 class="person-name">بولا مجدي</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="roweis-romany.jpeg" alt="روويس روماني" class="person-photo">
+                    <h3 class="person-name">روويس روماني</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="sara-ibrahim.jpeg" alt="سارة إبراهيم" class="person-photo">
+                    <h3 class="person-name">سارة إبراهيم</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="sarah-yassa.jpeg" alt="سارة يسي" class="person-photo">
+                    <h3 class="person-name">سارة يسي</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+
+                <article class="person-card">
+                    <img src="youna-shawkey.jpeg" alt="يوانا شوقي" class="person-photo">
+                    <h3 class="person-name">يوانا شوقي</h3>
+                    <span class="person-role">قطاع ثانوي</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- قطاع جوالة -->
+        <section class="sector-block" id="rovers">
+            <h2 class="sector-title">قطاع جوالة</h2>
+            <div class="cards-grid">
+                <!-- سيتم إضافة أفراد قطاع جوالة هنا -->
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>
