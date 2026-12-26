@@ -4,29 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>أفراد الفرقة - كشافة البطل</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أفراد الفرقة - كشافة البطل</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-page: #f5f2fc;
+            --bg-page: #f4f1fb;
             --bg-card: #ffffff;
             --bg-soft: #faf8ff;
             --primary: #20113f;
-            --primary-dark: #14092a;
+            --primary-dark: #130829;
+            --primary-mid: #341b66;
             --gold: #d4af37;
             --gold-soft: rgba(212, 175, 55, 0.16);
-            --text-main: #1f1635;
-            --text-muted: #5e5575;
-            --border-light: #e6dff7;
-            --shadow-sm: 0 6px 20px rgba(32, 17, 63, 0.05);
-            --shadow-md: 0 12px 26px rgba(32, 17, 63, 0.1);
+            --text-main: #1d1433;
+            --text-muted: #5c5373;
+            --border-light: #e5def7;
+            --shadow-sm: 0 8px 22px rgba(32, 17, 63, 0.05);
+            --shadow-md: 0 14px 30px rgba(32, 17, 63, 0.11);
         }
 
         * {
@@ -42,16 +37,16 @@
             background: var(--bg-page);
             color: var(--text-main);
             margin: 0;
-            padding: 24px 16px 70px;
-            line-height: 1.6;
+            padding: 24px 16px 80px;
+            line-height: 1.65;
         }
 
         .container {
-            max-width: 1180px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
-        /* شريط علوي وشريط تنقل القطاعات */
+        /* شريط علوي ثابت */
         .top-bar {
             display: flex;
             justify-content: space-between;
@@ -61,9 +56,9 @@
             margin-bottom: 24px;
             position: sticky;
             top: 12px;
-            z-index: 20;
-            background: rgba(245, 242, 252, 0.9);
-            backdrop-filter: blur(10px);
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
             padding: 10px 14px;
             border-radius: 16px;
             border: 1px solid var(--border-light);
@@ -76,12 +71,12 @@
             gap: 6px;
             text-decoration: none;
             color: var(--primary);
-            background: var(--bg-card);
+            background: var(--bg-soft);
             border: 1px solid var(--gold);
-            padding: 8px 16px;
+            padding: 7px 15px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             transition: all 0.2s ease;
         }
 
@@ -93,33 +88,40 @@
         .sector-nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
         }
 
-        .sector-pill {
-            text-decoration: none;
-            background: var(--bg-card);
+        .filter-btn {
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            background: var(--bg-soft);
             color: var(--primary);
             border: 1px solid var(--border-light);
-            padding: 6px 14px;
+            padding: 6px 13px;
             border-radius: 999px;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 700;
             transition: all 0.2s ease;
         }
 
-        .sector-pill:hover {
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: #ffffff;
             border-color: var(--gold);
-            background: var(--gold-soft);
         }
 
-        /* رأس الصفحة والبحث */
+        .filter-btn.active span {
+            color: var(--gold);
+        }
+
+        /* رأس الصفحة */
         .page-header {
             text-align: center;
-            background: linear-gradient(135deg, var(--primary) 0%, #331c63 100%);
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 52%, var(--primary-mid) 100%);
             color: #ffffff;
-            padding: 36px 22px;
-            border-radius: 24px;
+            padding: 38px 22px;
+            border-radius: 26px;
             margin-bottom: 34px;
             border: 2px solid var(--gold);
             box-shadow: var(--shadow-md);
@@ -127,32 +129,32 @@
 
         .page-header h1 {
             margin: 0 0 8px;
-            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            font-size: clamp(1.65rem, 3.2vw, 2.35rem);
             font-weight: 800;
+            letter-spacing: -0.3px;
         }
 
         .page-header p {
             margin: 0 auto 22px;
-            max-width: 600px;
-            color: #e9e2fa;
+            max-width: 620px;
+            color: #ece5fc;
             font-size: 0.98rem;
         }
 
         .search-box {
-            max-width: 420px;
+            max-width: 440px;
             margin: 0 auto;
-            position: relative;
         }
 
         .search-input {
             width: 100%;
-            padding: 11px 16px;
-            border-radius: 12px;
-            border: 2px solid rgba(212, 175, 55, 0.7);
+            padding: 12px 18px;
+            border-radius: 14px;
+            border: 2px solid rgba(212, 175, 55, 0.75);
             background: #ffffff;
             color: var(--text-main);
             font-family: 'Cairo', sans-serif;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             font-weight: 600;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -160,18 +162,18 @@
 
         .search-input:focus {
             border-color: var(--gold);
-            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28);
         }
 
-        /* أقسام القطاعات */
+        /* القطاعات */
         .sector-block {
             background: var(--bg-card);
             border: 1px solid var(--border-light);
-            border-radius: 22px;
+            border-radius: 24px;
             padding: 26px 22px;
             margin-bottom: 30px;
             box-shadow: var(--shadow-sm);
-            scroll-margin-top: 84px;
+            scroll-margin-top: 86px;
         }
 
         .sector-header {
@@ -196,7 +198,7 @@
             background: var(--gold-soft);
             color: #6b5208;
             border: 1px solid rgba(212, 175, 55, 0.45);
-            padding: 3px 12px;
+            padding: 3px 13px;
             border-radius: 999px;
             font-size: 0.85rem;
             font-weight: 700;
@@ -235,6 +237,7 @@
             display: block;
             margin-bottom: 12px;
             background: var(--primary);
+            cursor: zoom-in;
         }
 
         .person-name {
@@ -258,7 +261,7 @@
             grid-column: 1 / -1;
             text-align: center;
             color: var(--text-muted);
-            padding: 18px;
+            padding: 20px;
             margin: 0;
             background: var(--bg-soft);
             border-radius: 14px;
@@ -278,7 +281,68 @@
             margin-bottom: 24px;
         }
 
-        @media (max-width: 600px) {
+        /* نافذة المعاينة المكبرة */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(16, 8, 34, 0.84);
+            backdrop-filter: blur(6px);
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-box {
+            background: #ffffff;
+            border: 2px solid var(--gold);
+            border-radius: 22px;
+            max-width: 540px;
+            width: 100%;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            position: relative;
+        }
+
+        .lightbox-img {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 14px;
+            background: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .lightbox-title {
+            margin: 0 0 4px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: var(--primary);
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 640px) {
             .top-bar {
                 position: static;
             }
@@ -292,11 +356,12 @@
     <div class="container">
         <div class="top-bar">
             <a href="index.html#leaders" class="back-btn">← العودة إلى القادة والأفراد</a>
-            <nav class="sector-nav" aria-label="الانتقال السريع للقطاعات">
-                <a href="#primary" class="sector-pill">ابتدائي (<span id="nav-count-primary">0</span>)</a>
-                <a href="#prep" class="sector-pill">إعدادي (<span id="nav-count-prep">0</span>)</a>
-                <a href="#secondary" class="sector-pill">ثانوي (<span id="nav-count-secondary">0</span>)</a>
-                <a href="#rovers" class="sector-pill">جوالة (<span id="nav-count-rovers">0</span>)</a>
+            <nav class="sector-nav" aria-label="تصفية القطاعات">
+                <button type="button" class="filter-btn active" data-filter="all">الكل (<span id="nav-count-all">0</span>)</button>
+                <button type="button" class="filter-btn" data-filter="primary">ابتدائي (<span id="nav-count-primary">0</span>)</button>
+                <button type="button" class="filter-btn" data-filter="prep">إعدادي (<span id="nav-count-prep">0</span>)</button>
+                <button type="button" class="filter-btn" data-filter="secondary">ثانوي (<span id="nav-count-secondary">0</span>)</button>
+                <button type="button" class="filter-btn" data-filter="rovers">جوالة (<span id="nav-count-rovers">0</span>)</button>
             </nav>
         </div>
 
@@ -311,7 +376,7 @@
         <div id="noResults" class="no-results">لا توجد نتائج مطابقة لبحثك حالياً.</div>
 
         <!-- قطاع ابتدائي -->
-        <section class="sector-block" id="primary">
+        <section class="sector-block" id="primary" data-sector="primary">
             <div class="sector-header">
                 <h2 class="sector-title">قطاع ابتدائي</h2>
                 <span class="sector-count" id="badge-primary">0 فرد</span>
@@ -470,7 +535,7 @@
         </section>
 
         <!-- قطاع إعدادي -->
-        <section class="sector-block" id="prep">
+        <section class="sector-block" id="prep" data-sector="prep">
             <div class="sector-header">
                 <h2 class="sector-title">قطاع إعدادي</h2>
                 <span class="sector-count" id="badge-prep">0 فرد</span>
@@ -677,7 +742,7 @@
         </section>
 
         <!-- قطاع ثانوي -->
-        <section class="sector-block" id="secondary">
+        <section class="sector-block" id="secondary" data-sector="secondary">
             <div class="sector-header">
                 <h2 class="sector-title">قطاع ثانوي</h2>
                 <span class="sector-count" id="badge-secondary">0 فرد</span>
@@ -830,7 +895,7 @@
         </section>
 
         <!-- قطاع جوالة -->
-        <section class="sector-block" id="rovers">
+        <section class="sector-block" id="rovers" data-sector="rovers">
             <div class="sector-header">
                 <h2 class="sector-title">قطاع جوالة</h2>
                 <span class="sector-count" id="badge-rovers">0 فرد</span>
@@ -841,14 +906,33 @@
         </section>
     </div>
 
+    <!-- نافذة المعاينة -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+        <div class="lightbox-box">
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق المعاينة">✕</button>
+            <img id="lightboxImg" src="" alt="" class="lightbox-img">
+            <h3 id="lightboxTitle" class="lightbox-title"></h3>
+            <span id="lightboxRole" class="person-role"></span>
+        </div>
+    </div>
+
     <script>
         const sectors = ['primary', 'prep', 'secondary', 'rovers'];
+        let activeFilter = 'all';
+
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('memberSearch');
+        const noResults = document.getElementById('noResults');
 
         function updateCounts() {
+            let totalVisible = 0;
+
             sectors.forEach(id => {
                 const section = document.getElementById(id);
                 const visibleCards = Array.from(section.querySelectorAll('.person-card'))
                     .filter(card => card.style.display !== 'none').length;
+
+                totalVisible += visibleCards;
 
                 const badge = document.getElementById(`badge-${id}`);
                 const navCount = document.getElementById(`nav-count-${id}`);
@@ -856,693 +940,93 @@
                 if (badge) badge.textContent = `${visibleCards} فرد`;
                 if (navCount) navCount.textContent = visibleCards;
             });
+
+            const navAll = document.getElementById('nav-count-all');
+            if (navAll) navAll.textContent = totalVisible;
         }
 
-        const searchInput = document.getElementById('memberSearch');
-        const noResults = document.getElementById('noResults');
-
-        searchInput.addEventListener('input', () => {
+        function applyFilters() {
             const query = searchInput.value.trim().toLowerCase();
-            let totalVisible = 0;
+            let anyCardVisible = false;
 
             sectors.forEach(id => {
                 const section = document.getElementById(id);
                 const cards = section.querySelectorAll('.person-card');
-                let sectionVisible = 0;
+                const sectorMatchesFilter = activeFilter === 'all' || activeFilter === id;
 
+                if (!sectorMatchesFilter) {
+                    section.style.display = 'none';
+                    return;
+                }
+
+                let sectionVisibleCards = 0;
                 cards.forEach(card => {
                     const name = card.querySelector('.person-name').textContent.trim().toLowerCase();
                     const match = name.includes(query);
                     card.style.display = match ? '' : 'none';
                     if (match) {
-                        sectionVisible++;
-                        totalVisible++;
+                        sectionVisibleCards++;
+                        anyCardVisible = true;
                     }
                 });
 
-                if (cards.length > 0) {
-                    section.style.display = sectionVisible > 0 ? '' : 'none';
+                if (cards.length === 0) {
+                    section.style.display = query === '' ? '' : 'none';
+                } else {
+                    section.style.display = sectionVisibleCards > 0 ? '' : 'none';
                 }
             });
 
-            noResults.style.display = totalVisible === 0 ? 'block' : 'none';
+            noResults.style.display = anyCardVisible ? 'none' : 'block';
             updateCounts();
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                applyFilters();
+            });
         });
 
-        updateCounts();
+        searchInput.addEventListener('input', applyFilters);
+
+        // نافذة معاينة الصورة
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxRole = document.getElementById('lightboxRole');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.person-card').forEach(card => {
+            const img = card.querySelector('.person-photo');
+            const name = card.querySelector('.person-name').textContent;
+            const role = card.querySelector('.person-role').textContent;
+
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = name;
+                lightboxTitle.textContent = name;
+                lightboxRole.textContent = role;
+                lightbox.classList.add('open');
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightboxImg.src = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', e => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+        });
+
+        applyFilters();
     </script>
-</body>
-</html>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background: #f6f4fb;
-            color: #1f1635;
-            margin: 0;
-            padding: 30px 18px 60px;
-        }
-
-        .container {
-            max-width: 1120px;
-            margin: 0 auto;
-        }
-
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .back-btn {
-            display: inline-block;
-            text-decoration: none;
-            color: #20113f;
-            background: #ffffff;
-            border: 1px solid #d4af37;
-            padding: 8px 18px;
-            border-radius: 10px;
-            font-weight: 700;
-        }
-
-        .back-btn:hover {
-            background: #d4af37;
-            color: #14092a;
-        }
-
-        .page-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .page-header h1 {
-            margin: 0 0 8px;
-            font-size: 2rem;
-            color: #20113f;
-        }
-
-        .page-header p {
-            margin: 0;
-            color: #5a5270;
-        }
-
-        .sector-block {
-            background: #ffffff;
-            border: 1px solid #e5def5;
-            border-radius: 20px;
-            padding: 26px 22px;
-            margin-bottom: 32px;
-            box-shadow: 0 8px 24px rgba(32, 17, 63, 0.05);
-        }
-
-        .sector-title {
-            margin: 0 0 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #d4af37;
-            color: #20113f;
-            font-size: 1.45rem;
-            font-weight: 800;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 22px;
-        }
-
-        .person-card {
-            background: #faf8ff;
-            border: 1px solid #e6dff7;
-            border-radius: 16px;
-            padding: 14px;
-            text-align: center;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .person-card:hover {
-            transform: translateY(-4px);
-            border-color: #d4af37;
-            box-shadow: 0 10px 22px rgba(32, 17, 63, 0.08);
-        }
-
-        .person-photo {
-            width: 100%;
-            height: 210px;
-            border-radius: 12px;
-            object-fit: contain;
-            border: 2px solid #d4af37;
-            display: block;
-            margin: 0 auto 12px;
-            background: #20113f;
-        }
-
-        .person-name {
-            margin: 4px 0 6px;
-            font-size: 1.12rem;
-            font-weight: 800;
-            color: #20113f;
-        }
-
-        .person-role {
-            display: inline-block;
-            background: rgba(212, 175, 55, 0.16);
-            color: #6b5208;
-            padding: 2px 12px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="top-bar">
-            <a href="index.html#leaders" class="back-btn">← العودة إلى القادة والأفراد</a>
-        </div>
-
-        <header class="page-header">
-            <h1>أفراد الفرقة - كشافة البطل ⚜️</h1>
-            <p>أسرة كشافة البطل مقسمة حسب القطاعات</p>
-        </header>
-
-        <!-- قطاع ابتدائي -->
-        <section class="sector-block" id="primary">
-            <h2 class="sector-title">قطاع ابتدائي</h2>
-            <div class="cards-grid">
-                <article class="person-card">
-                    <img src="ilareya-ghtas.jpeg" alt="إيلاريا غطاس" class="person-photo">
-                    <h3 class="person-name">إيلاريا غطاس</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="jessica-gerges.jpeg" alt="جيسيكا جرجس ميلاد" class="person-photo">
-                    <h3 class="person-name">جيسيكا جرجس ميلاد</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="joner-gorge.jpeg" alt="جونير جورج" class="person-photo">
-                    <h3 class="person-name">جونير جورج</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="abanoub-bishoy.jpeg" alt="أبانوب بيشوي" class="person-photo">
-                    <h3 class="person-name">أبانوب بيشوي</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="bavly-samuel.jpeg" alt="بافلي صموئيل" class="person-photo">
-                    <h3 class="person-name">بافلي صموئيل</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="demiana-zakaria.jpeg" alt="دميانة زكريا" class="person-photo">
-                    <h3 class="person-name">دميانة زكريا</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="jully-maximos.jpeg" alt="جولي مكسيموس" class="person-photo">
-                    <h3 class="person-name">جولي مكسيموس</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="junier-gerges.jpeg" alt="جونيير جرجس" class="person-photo">
-                    <h3 class="person-name">جونيير جرجس</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="karas-fady.jpeg" alt="كيرلس فادي" class="person-photo">
-                    <h3 class="person-name">كاراس فادي</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="keria-emad.jpeg" alt="كيريا عماد" class="person-photo">
-                    <h3 class="person-name">كيريا عماد</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="joseem-amgd.jpeg" alt="جوسيم أمجد" class="person-photo">
-                    <h3 class="person-name">جوسيم أمجد</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="jossel-shenouda.jpeg" alt="جوسل شنودة" class="person-photo">
-                    <h3 class="person-name">جوسل شنودة</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mariam-wael.jpeg" alt="مريم وائل عاطف" class="person-photo">
-                    <h3 class="person-name">مريم وائل عاطف</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mark-wael.jpeg" alt="مارك وائل زاهر" class="person-photo">
-                    <h3 class="person-name">مارك وائل زاهر</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="marola-mena.jpeg" alt="مارولا مينا" class="person-photo">
-                    <h3 class="person-name">مارولا مينا</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mayen-maykel.jpeg" alt="ماين مايكل" class="person-photo">
-                    <h3 class="person-name">ماين مايكل</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="macarius-bishoy.jpeg" alt="مكاريوس بيشوي" class="person-photo">
-                    <h3 class="person-name">مكاريوس بيشوي</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="marcelino-refaat.jpeg" alt="مارسيلينو رفعت" class="person-photo">
-                    <h3 class="person-name">مارسيلينو رفعت</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mirai-mena.jpeg" alt="ميراي مينا" class="person-photo">
-                    <h3 class="person-name">ميراي مينا</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="parpetua-pola.jpeg" alt="بيربتوا بولا" class="person-photo">
-                    <h3 class="person-name">بيربتوا بولا</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="parthenia-kerolos.jpeg" alt="بارثينيا كيرلس" class="person-photo">
-                    <h3 class="person-name">بارثينيا كيرلس</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="shenoda-karm.jpeg" alt="شنودة كرم" class="person-photo">
-                    <h3 class="person-name">شنودة كرم</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="younna-remon.jpeg" alt="يوانا ريمون" class="person-photo">
-                    <h3 class="person-name">يوانا ريمون</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mera-wael.jpeg" alt="ميرا وائل" class="person-photo">
-                    <h3 class="person-name">ميرا وائل</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="merola-youhanna.jpeg" alt="ميرولا يوحنا" class="person-photo">
-                    <h3 class="person-name">ميرولا يوحنا</h3>
-                    <span class="person-role">قطاع ابتدائي</span>
-                </article>
-            </div>
-        </section>
-
-        <!-- قطاع إعدادي -->
-        <section class="sector-block" id="prep">
-            <h2 class="sector-title">قطاع إعدادي</h2>
-            <div class="cards-grid">
-                <article class="person-card">
-                    <img src="ereny-zkaria.jpeg" alt="إيريني زكريا" class="person-photo">
-                    <h3 class="person-name">إيريني زكريا</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="helana-adel.jpeg" alt="هيلانة عادل" class="person-photo">
-                    <h3 class="person-name">هيلانة عادل</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="iten-wael.jpeg" alt="إيتن وائل" class="person-photo">
-                    <h3 class="person-name">ايتن وائل</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="jessica.jpeg" alt="جيسيكا" class="person-photo">
-                    <h3 class="person-name">جيسيكا</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="dolagy-morkos.jpeg" alt="دولاجي مرقص عادل" class="person-photo">
-                    <h3 class="person-name">دولاجي مرقص عادل</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="emy-hany.jpeg" alt="إيمي هاني" class="person-photo">
-                    <h3 class="person-name">إيمي هاني</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="joy-maximos.jpeg" alt="جوي مكسيموس" class="person-photo">
-                    <h3 class="person-name">جوي مكسيموس</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="junier-girgis.jpeg" alt="جونيير جرجس عادل" class="person-photo">
-                    <h3 class="person-name">جونيير جرجس عادل</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="karas-emad.jpeg" alt="كيرلس عماد" class="person-photo">
-                    <h3 class="person-name">كاراس عماد</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="jessica-hany.jpeg" alt="جيسيكا هاني" class="person-photo">
-                    <h3 class="person-name">جيسيكا هاني</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="joneer-gerges.jpeg" alt="جونير جرجس ميلاد" class="person-photo">
-                    <h3 class="person-name">جونير جرجس ميلاد</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="joner-naki.jpeg" alt="جونير نقي" class="person-photo">
-                    <h3 class="person-name">جونير نقي</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="kerolos-mena.jpeg" alt="كيرلس مينا" class="person-photo">
-                    <h3 class="person-name">كيرلس مينا</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="makariuos-wael.jpeg" alt="مكاريوس وائل زاهر" class="person-photo">
-                    <h3 class="person-name">مكاريوس وائل زاهر</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="marina-emad.jpeg" alt="مارينا عماد" class="person-photo">
-                    <h3 class="person-name">مارينا عماد</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="marola-shenoda.jpeg" alt="مارولا شنودة" class="person-photo">
-                    <h3 class="person-name">مارولا شنودة</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="karas-ntounios.jpeg" alt="كيرلس أنطونيوس" class="person-photo">
-                    <h3 class="person-name">كاراس أنطونيوس</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="kerolos-ehab.jpeg" alt="كيرلس إيهاب" class="person-photo">
-                    <h3 class="person-name">كيرلس إيهاب</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mira-atef.jpeg" alt="ميرا عاطف" class="person-photo">
-                    <h3 class="person-name">ميرا عاطف</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mora-morcos.jpeg" alt="مورا مرقص" class="person-photo">
-                    <h3 class="person-name">مورا مرقص</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="nour-elias.jpeg" alt="نور إلياس" class="person-photo">
-                    <h3 class="person-name">نور إلياس</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="onay-hany.jpeg" alt="أوناي هاني" class="person-photo">
-                    <h3 class="person-name">أوناي هاني</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="maroska.jpeg" alt="ماروسكا" class="person-photo">
-                    <h3 class="person-name">ماروسكا</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="maroska-maged.jpeg" alt="ماروسكا ماجد" class="person-photo">
-                    <h3 class="person-name">ماروسكا ماجد</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="youstena-shawky.jpeg" alt="يوستينا شوقي" class="person-photo">
-                    <h3 class="person-name">يوستينا شوقي</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="parthena-ashraf.jpeg" alt="بارثينا أشرف سعد" class="person-photo">
-                    <h3 class="person-name">بارثينا أشرف سعد</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="shenoda-abdalmalek.jpeg" alt="شنودة عبد الملك" class="person-photo">
-                    <h3 class="person-name">شنودة عبد الملك</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="tomas-romany.jpeg" alt="توماس روماني" class="person-photo">
-                    <h3 class="person-name">توماس روماني</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="yoana-michael.jpeg" alt="يوانا مايكل" class="person-photo">
-                    <h3 class="person-name">يوانا مايكل</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="yosef-nagy.jpeg" alt="يوسف ناجي" class="person-photo">
-                    <h3 class="person-name">يوسف ناجي</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="youanna-melad.jpeg" alt="يوانا ميلاد" class="person-photo">
-                    <h3 class="person-name">يوانا ميلاد</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="youna-aymen.jpeg" alt="يوانا أيمن" class="person-photo">
-                    <h3 class="person-name">يوانا أيمن</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="youstena-adel.jpeg" alt="يوستينا عادل" class="person-photo">
-                    <h3 class="person-name">يوستينا عادل</h3>
-                    <span class="person-role">قطاع إعدادي</span>
-                </article>
-            </div>
-        </section>
-
-        <!-- قطاع ثانوي -->
-        <section class="sector-block" id="secondary">
-            <h2 class="sector-title">قطاع ثانوي</h2>
-            <div class="cards-grid">
-                <article class="person-card">
-                    <img src="bishoy-ibrahim.jpeg" alt="بيشوي إبراهيم" class="person-photo">
-                    <h3 class="person-name">بيشوي إبراهيم</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="dolagy-farg.jpeg" alt="دولاجي فرج" class="person-photo">
-                    <h3 class="person-name">دولاجي فرج</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="ereny-adel.jpeg" alt="إيريني عادل" class="person-photo">
-                    <h3 class="person-name">إيريني عادل</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="ereny-bahaa.jpeg" alt="إيريني بهاء" class="person-photo">
-                    <h3 class="person-name">إيريني بهاء</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="felopater-mourad.jpeg" alt="فيلوباتير مراد" class="person-photo">
-                    <h3 class="person-name">فيلوباتير مراد</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="geula-rdy.jpeg" alt="جوليا راضي" class="person-photo">
-                    <h3 class="person-name">جوليا راضي</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="makarios-ghtas.jpeg" alt="مكاريوس غطاس" class="person-photo">
-                    <h3 class="person-name">مكاريوس غطاس</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="makarious-isaac.jpeg" alt="مكاريوس إسحاق" class="person-photo">
-                    <h3 class="person-name">مكاريوس إسحاق</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="jessica-kareem.jpeg" alt="جيسيكا كريم" class="person-photo">
-                    <h3 class="person-name">جيسيكا كريم</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="joneer-romany.jpeg" alt="جونير روماني" class="person-photo">
-                    <h3 class="person-name">جونير روماني</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="jossia-gerges.jpeg" alt="جوسيا جرجس" class="person-photo">
-                    <h3 class="person-name">جوسيا جرجس</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mariam-samy.jpeg" alt="مريم سامي" class="person-photo">
-                    <h3 class="person-name">مريم سامي</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mariam-melad.jpeg" alt="مريم ميلاد" class="person-photo">
-                    <h3 class="person-name">مريم ميلاد</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mariam-melad-bedaba.jpeg" alt="مريم ميلاد بدابا" class="person-photo">
-                    <h3 class="person-name">مريم ميلاد بدابا</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="martina-karm.jpeg" alt="مارتينا كرم" class="person-photo">
-                    <h3 class="person-name">مارتينا كرم</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="marina-hanna.jpeg" alt="مارينا حنا" class="person-photo">
-                    <h3 class="person-name">مارينا حنا</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mario-shenouda.jpeg" alt="ماريو شنودة" class="person-photo">
-                    <h3 class="person-name">ماريو شنودة</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mohrael-elias.jpeg" alt="مهرائيل إلياس" class="person-photo">
-                    <h3 class="person-name">مهرائيل إلياس</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="mokhles-samir.jpeg" alt="مخلص سمير" class="person-photo">
-                    <h3 class="person-name">مخلص سمير</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="pola-magdy.jpeg" alt="بولا مجدي" class="person-photo">
-                    <h3 class="person-name">بولا مجدي</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="roweis-romany.jpeg" alt="روويس روماني" class="person-photo">
-                    <h3 class="person-name">روويس روماني</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="sara-ibrahim.jpeg" alt="سارة إبراهيم" class="person-photo">
-                    <h3 class="person-name">سارة إبراهيم</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="sarah-yassa.jpeg" alt="سارة يسي" class="person-photo">
-                    <h3 class="person-name">سارة يسي</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-
-                <article class="person-card">
-                    <img src="youna-shawkey.jpeg" alt="يوانا شوقي" class="person-photo">
-                    <h3 class="person-name">يوانا شوقي</h3>
-                    <span class="person-role">قطاع ثانوي</span>
-                </article>
-            </div>
-        </section>
-
-        <!-- قطاع جوالة -->
-        <section class="sector-block" id="rovers">
-            <h2 class="sector-title">قطاع جوالة</h2>
-            <div class="cards-grid">
-                <!-- سيتم إضافة أفراد قطاع جوالة هنا -->
-            </div>
-        </section>
-    </div>
 </body>
 </html>
